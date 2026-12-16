@@ -1,0 +1,37 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>My Account</h2>
+
+<div class="profile-card">
+
+    <h3>{{ request.user.get_full_name }}</h3>
+
+    <p>Username: {{ request.user.username }}</p>
+
+    <p>Email: {{ request.user.email }}</p>
+
+    <p>Phone: {{ profile.phone }}</p>
+
+    <p>Role: {{ profile.get_role_display }}</p>
+
+    <p>Joined: {{ request.user.date_joined|date:"d M Y" }}</p>
+
+    <a href="{% url 'accounts:edit_profile' %}">
+        Edit Profile
+    </a>
+
+    <a href="{% url 'accounts:change_password' %}">
+        Change Password
+    </a>
+
+    <form method="POST" action="{% url 'accounts:logout' %}">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+
+</div>
+
+{% endblock %}

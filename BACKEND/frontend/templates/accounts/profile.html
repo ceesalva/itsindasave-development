@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}My profile | ITSINDASAVE{% endblock %}
+{% block content %}
+<section class="dashboard-page"><div class="container dashboard-layout">{% include "components/sidebar.html" %}<div class="dashboard-main">
+  <div class="dashboard-heading"><div><span class="eyebrow">ACCOUNT</span><h1>My profile</h1><p>Review your account information.</p></div><a class="btn btn-primary" href="{% url 'accounts:edit_profile' %}">Edit profile</a></div>
+  <div class="profile-card"><div class="profile-avatar">{{ request.user.first_name|default:request.user.username|first|upper }}</div><h2>{{ request.user.get_full_name|default:request.user.username }}</h2><p class="muted">{{ request.user.email }}</p><div class="profile-details"><div><small>Username</small><strong>{{ request.user.username }}</strong></div><div><small>First name</small><strong>{{ request.user.first_name|default:"Not provided" }}</strong></div><div><small>Last name</small><strong>{{ request.user.last_name|default:"Not provided" }}</strong></div><div><small>Email</small><strong>{{ request.user.email|default:"Not provided" }}</strong></div>{% if request.user.userprofile %}<div><small>Phone</small><strong>{{ request.user.userprofile.phone|default:"Not provided" }}</strong></div><div><small>Role</small><strong>{{ request.user.userprofile.get_role_display }}</strong></div>{% endif %}</div></div>
+</div></div></section>
+{% endblock %}

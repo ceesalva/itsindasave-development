@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Logout</h2>
+
+<p>Are you sure you want to logout?</p>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <button type="submit">Yes, Logout</button>
+</form>
+
+<a href="{% url 'accounts:profile' %}">Cancel</a>
+
+{% endblock %}
