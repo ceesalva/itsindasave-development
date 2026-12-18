@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}ITSINDASAVE | Save Together, Grow Together{% endblock %}
+
+{% block content %}
+<section class="container">
+    <h1>Save Together, Grow Together</h1>
+
+    <p>Welcome to ITSINDASAVE, a platform that helps communities
+    save together and grow together.</p>
+
+    <a href="{% url 'accounts:register' %}">Get Started</a>
+    <a href="{% url 'accounts:login' %}">Login</a>
+</section>
+{% endblock %}

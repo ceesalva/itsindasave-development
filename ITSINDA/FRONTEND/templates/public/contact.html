@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Contact | ITSINDASAVE{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><span class="eyebrow">CONTACT</span><h1>We would like to hear from you.</h1><p>Send a question, suggestion or feedback about ITSINDASAVE.</p></div></section>
+<section class="section section-white"><div class="container contact-layout"><div><h2>Get in touch</h2><p>Contact details can be added here when your project email and telephone number are ready.</p><div class="contact-detail"><strong>Email</strong><span>your-email@example.com</span></div><div class="contact-detail"><strong>Location</strong><span>Rwanda</span></div></div>
+<form class="form-card" method="post" action="#" data-validate-form>{% csrf_token %}<h2>Send a message</h2><label for="contact-name">Your name</label><input id="contact-name" name="name" type="text" required minlength="2"><label for="contact-email">Email address</label><input id="contact-email" name="email" type="email" required><label for="contact-message">Message</label><textarea id="contact-message" name="message" rows="5" required minlength="10"></textarea><button class="btn btn-primary btn-full" type="submit">Send message</button><p class="form-help">This form is a front-end layout. Connect it to a Django contact view before using it.</p></form>
+</div></section>
+{% endblock %}

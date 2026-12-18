@@ -1,0 +1,16 @@
+<aside class="dashboard-sidebar">
+  <div class="sidebar-user">
+    <div class="avatar">{{ request.user.first_name|default:request.user.username|first|upper }}</div>
+    <div><strong>{{ request.user.get_full_name|default:request.user.username }}</strong><small>Member account</small></div>
+  </div>
+  <nav class="sidebar-nav" aria-label="Dashboard navigation">
+    <a href="{% url 'accounts:profile' %}">My profile</a>
+    <a href="{% url 'public:groups' %}">My groups</a>
+    <a href="{% url 'public:savings' %}">My savings</a>
+    <a href="{% url 'public:loans' %}">Loans</a>
+    <a href="{% url 'public:transactions' %}">Transactions</a>
+    <a href="{% url 'public:notifications' %}">Notifications</a>
+    <a href="{% url 'accounts:change_password' %}">Change password</a>
+    <a href="{% url 'accounts:logout' %}">Sign out</a>
+  </nav>
+</aside>

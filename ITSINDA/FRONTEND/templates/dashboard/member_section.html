@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ section_title }} | ITSINDASAVE{% endblock %}
+{% block content %}
+<section class="dashboard-page">
+  <div class="container dashboard-layout">
+    {% include "components/sidebar.html" %}
+    <div class="dashboard-main">
+      <div class="dashboard-heading">
+        <div>
+          <span class="eyebrow">MEMBER AREA</span>
+          <h1>{{ section_title }}</h1>
+        </div>
+      </div>
+      <div class="dashboard-panel">
+        <div class="empty-state">
+          <h2>{{ section_title }}</h2>
+          <p>{{ section_message }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

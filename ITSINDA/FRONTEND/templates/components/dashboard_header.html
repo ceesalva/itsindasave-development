@@ -1,0 +1,5 @@
+<section class="dashboard-heading">
+  <div><p class="eyebrow">MEMBER AREA</p><h1>{% block dashboard_heading %}Your dashboard{% endblock %}</h1>
+  <p>{% block dashboard_subheading %}Manage your group saving activities in one place.{% endblock %}</p></div>
+  <div class="dashboard-heading-user">Welcome, <strong>{{ request.user.first_name|default:request.user.username }}</strong></div>
+</section>

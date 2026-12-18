@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}ITSINDASAVE | Save Together, Grow Together{% endblock %}
+{% block content %}
+<section class="hero-section">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">A smarter way to save as a community</span>
+      <h1>Small contributions.<br><span>Stronger futures.</span></h1>
+      <p>ITSINDASAVE helps savings groups organize contributions, manage group loans and keep clear financial records — together.</p>
+      <div class="hero-actions"><a class="btn btn-primary" href="{% url 'accounts:register' %}">Create your account</a><a class="btn btn-outline" href="{% url 'public:how_it_works' %}">See how it works</a></div>
+      <div class="hero-trust"><span class="trust-dot"></span> Designed for groups, families and communities.</div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-image-frame">
+        <img src="{% static 'images/hero.png' %}" alt="Community members working together" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+        <div class="hero-placeholder"><span class="hero-placeholder-icon">🤝</span><strong>Save together</strong><small>Grow together</small></div>
+      </div>
+      <div class="floating-card"><span class="floating-icon">↗</span><div><strong>Shared progress</strong><small>One group, one clear record</small></div></div>
+    </div>
+  </div>
+</section>
+<section class="section section-white">
+  <div class="container">
+    <div class="section-heading"><span class="eyebrow">WHY ITSINDASAVE</span><h2>Make group saving easier to manage</h2><p>Spend less time chasing records and more time building your group's future.</p></div>
+    <div class="feature-grid">
+      <article class="feature-card"><div class="feature-icon">👥</div><h3>Manage your group</h3><p>Create or join a savings group and keep member information organized.</p></article>
+      <article class="feature-card"><div class="feature-icon">💰</div><h3>Track contributions</h3><p>Record member contributions and follow your group's saving progress.</p></article>
+      <article class="feature-card"><div class="feature-icon">🤝</div><h3>Organize group loans</h3><p>Submit loan requests and follow approval and repayment records.</p></article>
+      <article class="feature-card"><div class="feature-icon">📊</div><h3>Clear records</h3><p>Review transactions and reports so members can understand group activity.</p></article>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container split-section">
+    <div><span class="eyebrow">BUILT AROUND TRUST</span><h2>Your group's rules. Your group's decisions.</h2><p>Each savings group should agree on its contribution schedule, loan conditions, charges and repayment rules. ITSINDASAVE helps record those decisions and make activity easier to follow.</p><a class="text-link" href="{% url 'public:about' %}">Learn about ITSINDASAVE →</a></div>
+    <div class="principle-card"><div class="principle-number">01</div><h3>Agree together</h3><p>Set group rules before members contribute or borrow.</p><div class="principle-line"></div><div class="principle-number">02</div><h3>Record clearly</h3><p>Keep contributions, loans and repayments traceable.</p><div class="principle-line"></div><div class="principle-number">03</div><h3>Grow together</h3><p>Use shared information to make informed group decisions.</p></div>
+  </div>
+</section>
+<section class="cta-section"><div class="container cta-content"><div><span class="eyebrow eyebrow-light">START AS A GROUP</span><h2>Ready to organize your savings?</h2><p>Create an account and take the first step toward clearer group financial management.</p></div><a class="btn btn-light" href="{% url 'accounts:register' %}">Get started</a></div></section>
+{% endblock %}

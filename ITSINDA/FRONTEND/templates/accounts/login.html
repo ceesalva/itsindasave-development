@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Login | ITSINDASAVE{% endblock %}
+{% block content %}
+<section class="auth-section"><div class="auth-card"><div class="auth-intro"><span class="eyebrow">WELCOME BACK</span><h1>Login to your account</h1><p>Continue managing your savings activities.</p></div>
+<form method="post" action="{% url 'accounts:login' %}" data-validate-form>{% csrf_token %}
+  <input type="hidden" name="next" value="{{ request.GET.next }}">
+  <div class="form-group"><label for="id_username">Username</label><input id="id_username" name="username" type="text" autocomplete="username" required></div>
+  <div class="form-group"><label for="id_password">Password</label><input id="id_password" name="password" type="password" autocomplete="current-password" required></div>
+  <button class="btn btn-primary btn-full" type="submit">Login</button>
+</form><p class="auth-switch">New to ITSINDASAVE? <a href="{% url 'accounts:register' %}">Create an account</a></p></div></section>
+{% endblock %}

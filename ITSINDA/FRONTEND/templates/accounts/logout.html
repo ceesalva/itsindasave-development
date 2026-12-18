@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Sign out | ITSINDASAVE{% endblock %}
+{% block content %}
+<section class="auth-section"><div class="auth-card"><div class="auth-intro"><h1>Sign out</h1><p>Are you sure you want to sign out of ITSINDASAVE?</p></div><form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="btn btn-primary btn-full" type="submit">Yes, sign out</button></form><p class="auth-switch"><a href="{% url 'accounts:profile' %}">Cancel and return to my account</a></p></div></section>
+{% endblock %}
