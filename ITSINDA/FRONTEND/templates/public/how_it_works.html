@@ -1,12 +1,57 @@
 {% extends "base.html" %}
 {% block title %}How it works | ITSINDASAVE{% endblock %}
 {% block content %}
-<section class="page-hero"><div class="container"><span class="eyebrow">HOW IT WORKS</span><h1>From group setup to shared progress.</h1><p>A simple workflow helps members understand what happens at every stage.</p></div></section>
-<section class="section section-white"><div class="container steps-grid">
-  <article class="step-card"><span>01</span><h3>Create an account</h3><p>Register with your basic information and sign in securely.</p></article>
-  <article class="step-card"><span>02</span><h3>Create or join a group</h3><p>Start a group or join one using the process defined by its administrator.</p></article>
-  <article class="step-card"><span>03</span><h3>Agree on group rules</h3><p>Confirm contribution amounts, dates, loan conditions and repayment rules together.</p></article>
-  <article class="step-card"><span>04</span><h3>Record activity</h3><p>Track savings contributions, loan decisions and repayments.</p></article>
-  <article class="step-card"><span>05</span><h3>Review progress</h3><p>Use clear records to understand the group's financial position.</p></article>
-</div></section>
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">HOW IT WORKS</span>
+    <h1>Build a savings group, one clear step at a time.</h1>
+    <p>Bring people together, agree on the rules, save consistently and make decisions as a group.</p>
+  </div>
+</section>
+<section class="section section-white">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">YOUR GROUP'S JOURNEY</span>
+      <h2>From the first conversation to shared progress</h2>
+      <p>Good group saving starts with clear expectations and grows through steady, open communication.</p>
+    </div>
+    <div class="steps-grid">
+      <article class="step-card"><span>01</span><h3>Create your account</h3><p>Set up your member profile with the name and contact details your group can recognize.</p></article>
+      <article class="step-card"><span>02</span><h3>Start or join a group</h3><p>Create a group for your community, or ask its organizer how new members can join.</p></article>
+      <article class="step-card"><span>03</span><h3>Agree on the rules</h3><p>Discuss contribution amounts, due dates, who keeps records and how group decisions are made.</p></article>
+      <article class="step-card"><span>04</span><h3>Save together</h3><p>Contribute on the schedule you agreed on. Record each payment and make sure members can review the totals.</p></article>
+      <article class="step-card"><span>05</span><h3>Handle loans fairly</h3><p>If your group offers loans, agree on eligibility, limits, repayment dates and how late payments are handled.</p></article>
+      <article class="step-card"><span>06</span><h3>Review and plan</h3><p>Check contributions, repayments and balances together, then agree on the next steps for your group.</p></article>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container split-section">
+    <div>
+      <span class="eyebrow">A GOOD START</span>
+      <h2>Make the important things clear from day one.</h2>
+      <p>Before collecting money, make sure every member understands the plan. Keep a shared record of contributions and decisions, and give members a way to ask questions.</p>
+    </div>
+    <div class="principle-card">
+      <div class="principle-number">01</div><h3>Agree together</h3><p>Set contribution, loan and repayment rules as a group.</p>
+      <div class="principle-line"></div>
+      <div class="principle-number">02</div><h3>Record each step</h3><p>Keep dates, amounts and decisions easy to check.</p>
+      <div class="principle-line"></div>
+      <div class="principle-number">03</div><h3>Review regularly</h3><p>Talk through progress and resolve questions openly.</p>
+    </div>
+  </div>
+</section>
+<section class="cta-section">
+  <div class="container cta-content">
+    <div><span class="eyebrow eyebrow-light">READY TO BEGIN?</span><h2>Take the first step with your group.</h2><p>Group creation and registration are under construction. You can still create an account and prepare your group plan.</p></div>
+    {% if user.is_authenticated %}
+      <div class="hero-actions">
+        <a class="btn btn-light" href="{% url 'public:groups' %}?action=join">Join a group</a>
+        <a class="btn btn-outline" href="{% url 'public:groups' %}?action=create">Create a group</a>
+      </div>
+    {% else %}
+      <a class="btn btn-light" href="{% url 'accounts:register' %}">Create your account</a>
+    {% endif %}
+  </div>
+</section>
 {% endblock %}

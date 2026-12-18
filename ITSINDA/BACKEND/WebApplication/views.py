@@ -28,6 +28,16 @@ def member_section_view(request, section):
         'notifications': ('Notifications', 'Notification features are not set up yet.'),
     }
     title, message = section_details[section]
+
+    if section == 'groups':
+        action = request.GET.get('action')
+        if action == 'create':
+            title = 'Create a group'
+            message = 'Group creation is under construction. Please check back soon.'
+        elif action == 'join':
+            title = 'Join a group'
+            message = 'Group registration is under construction. Please check back soon.'
+
     return render(
         request,
         'dashboard/member_section.html',

@@ -15,7 +15,7 @@
       <a href="{% url 'public:contact' %}">Contact</a>
       {% if user.is_authenticated %}
         <a class="nav-login" href="{% url 'accounts:profile' %}">My account</a>
-        <a class="btn btn-small btn-primary" href="{% url 'accounts:logout' %}">Sign out</a>
+        <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="btn btn-small btn-primary" type="submit">Sign out</button></form>
       {% else %}
         <a class="nav-login" href="{% url 'accounts:login' %}">Login</a>
         <a class="btn btn-small btn-primary" href="{% url 'accounts:register' %}">Get started</a>

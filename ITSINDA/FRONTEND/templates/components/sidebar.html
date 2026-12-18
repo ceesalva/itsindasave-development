@@ -11,6 +11,6 @@
     <a href="{% url 'public:transactions' %}">Transactions</a>
     <a href="{% url 'public:notifications' %}">Notifications</a>
     <a href="{% url 'accounts:change_password' %}">Change password</a>
-    <a href="{% url 'accounts:logout' %}">Sign out</a>
+    <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button type="submit">Sign out</button></form>
   </nav>
 </aside>

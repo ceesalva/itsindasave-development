@@ -108,8 +108,15 @@ def profile_view(request):
 
     return render(
         request,
-        'accounts/profile.html',
-        {'profile': profile}
+        'dashboard/member_dashboard.html',
+        {
+            'profile': profile,
+            'total_groups': 0,
+            'total_savings': 0,
+            'active_loans': 0,
+            'pending_loans': 0,
+            'recent_transactions': [],
+        }
     )
 
 

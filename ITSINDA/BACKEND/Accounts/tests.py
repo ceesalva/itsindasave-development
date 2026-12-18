@@ -1,6 +1,7 @@
 
 from django.test import TestCase
 from django.contrib.auth.models import User
+from django.urls import reverse
 
 from .models import UserProfile
 from .forms import RegistrationForm
@@ -44,3 +45,19 @@ class AccountTests(TestCase):
         profile = UserProfile.objects.create(user=user)
 
         self.assertEqual(profile.role, 'member')
+
+    def test_signing_out_redirects_to_login(self):
+        user = User.objects.create_user(
+            username='member',
+            password='TestPassword123!'
+        )
+        self.client.force_login(user)
+
+        response = self.client.post(reverse('accounts:logout'))
+
+        self.assertRedirects(
+            response,
+            reverse('accounts:login'),
+            fetch_redirect_response=False,
+        )
+        self.assertNotIn('_auth_user_id', self.client.session)
